@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Oncology from "../components/sections/Oncology.astro";
+import Directions from "../components/sections/Directions.astro";
+import Checkup from "../components/sections/Checkup.astro";
+import Care from "../components/sections/Care.astro";
+import Doctors from "../components/sections/Doctors.astro";
+import Trust from "../components/sections/Trust.astro";
+import Booking from "../components/sections/Booking.astro";
+import Faq from "../components/sections/Faq.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { branches, contacts, faq, socials } from "../data/site";
+
+const H1 = "Дельта Мед — медичний центр у Львові з денним стаціонаром хіміотерапії";
+const title = "Дельта Мед — медичний центр у Львові: онкологія, діагностика";
+const description = "Денний стаціонар хіміотерапії, друга думка ізраїльських фахівців, check-up і опіка на дім. Дві філії у Львові: Караджича, 29 Б і Личаківська, 129.";
+
+const opening = [
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "18:00" },
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    name: "Медичний центр «Дельта Мед»",
+    email: contacts.email,
+    telephone: branches.map((b) => b.phoneHref.replace("tel:", "")),
+    sameAs: socials.map((s) => s.href),
+    hasCredential: { "@type": "EducationalOccupationalCredential", name: "Ліцензія МОЗ України №1706 від 20.09.2018" },
+    department: branches.map((b) => ({
+      "@type": "MedicalClinic",
+      name: b.name,
+      telephone: b.phoneHref.replace("tel:", ""),
+      address: { "@type": "PostalAddress", streetAddress: b.postal, addressLocality: "Львів", addressCountry: "UA" },
+      openingHoursSpecification: opening,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} data-rec="S-R007,SEO-R003" />
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Oncology />
+  <Directions />
+  <Checkup />
+  <Care />
+  <Doctors />
+  <Trust />
+  <Booking />
+  <Faq />
+  <Footer slot="footer" />
+  <BottomBar slot="footer" />
+</Base>

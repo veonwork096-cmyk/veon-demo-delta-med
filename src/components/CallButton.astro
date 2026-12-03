@@ -1,0 +1,7 @@
+---
+// Gold call action that opens the branch chooser; without JS it jumps to #zapys with both numbers.
+import Icon from "./Icon.astro";
+interface Props { label?: string; rec?: string; }
+const { label = "Подзвонити", rec = "R-001" } = Astro.props;
+---
+<a class="btn btn--call" href="#zapys" data-call-toggle aria-controls="call-panel" data-rec={rec}><Icon name="phone" />{label}</a>

@@ -1,0 +1,69 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Messengers from "../Messengers.astro";
+import { FUTURE } from "../../data/site";
+const cells = [
+  { who: "Жінки", age: "до 40", value: "Check-up для жінок до 40" },
+  { who: "Жінки", age: "після 40", value: "Check-up для жінок після 40" },
+  { who: "Чоловіки", age: "до 40", value: "Check-up для чоловіків до 40" },
+  { who: "Чоловіки", age: "після 40", value: "Check-up для чоловіків після 40" },
+];
+---
+<Section id="check-up" class="qa qa--wide checkup">
+  <div class="container qa__grid">
+    <div class="qa__head">
+      <h2 class="qa__q">Як часто перевіряти здоров’я?</h2>
+      <p class="qa__short">Програма комплексного обстеження — окремо для жінок і чоловіків, до 40 і після 40 років.</p>
+    </div>
+
+    <div class="qa__body checkup__body" data-reveal>
+      <div class="checkup__answer display">
+        <p><span class="checkup__freq">Раз на рік</span> — після 35 років.</p>
+        <p><span class="checkup__freq">Раз на два роки</span> — у 18–35.</p>
+      </div>
+
+      <div class="checkup__pick">
+        <fieldset id="checkup-matrix" class="matrix">
+          <legend>Оберіть свою програму</legend>
+          {cells.map((c) => (
+            <label class="matrix__cell">
+              <input type="radio" name="checkup" value={c.value} />
+              <span class="matrix__who">{c.who}</span>
+              <span class="matrix__label">{c.age}</span>
+            </label>
+          ))}
+        </fieldset>
+        <p id="checkup-hint" class="checkup__hint is-in" aria-live="polite">Оберіть клітинку — підкажемо, що написати адміністратору.</p>
+        <div class="btn-row">
+          <Messengers tg="Написати в Telegram" vb="Viber" />
+        </div>
+        <FutureLink note={FUTURE}>Склад програми</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .checkup__body { gap: var(--s-5); }
+  .checkup__answer { display: grid; gap: var(--s-1); font-size: var(--fs-h2); line-height: var(--lh-q); font-weight: 400; }
+  .checkup__freq { font-weight: 600; }
+  .checkup__pick { display: grid; gap: var(--s-3); align-content: start; }
+  .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .matrix legend { padding: 0; margin-bottom: var(--s-2); font-weight: 600; }
+  .matrix__cell { position: relative; display: grid; align-content: center; gap: 2px; min-height: 88px; padding: var(--s-2) var(--s-3); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .matrix__cell:hover { border-color: var(--color-interactive); }
+  .matrix__who { font-size: var(--fs-caption); font-weight: 600; color: var(--color-muted); transition: color var(--dur-fast) var(--ease-out); }
+  .matrix__cell:has(input:checked) .matrix__who { color: var(--color-on-field-muted); }
+  .matrix__cell input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .matrix__label { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-size: var(--fs-lead); font-weight: 500; }
+  .matrix__cell:has(input:checked) { background: var(--color-field); border-color: var(--color-field); color: var(--color-on-field); }
+  .matrix__cell:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .checkup__hint { min-height: 1.6em; font-weight: 600; opacity: 0; transition: opacity 250ms var(--ease-out); }
+  .checkup__hint.is-in { opacity: 1; }
+  @media (min-width: 1024px) {
+    .checkup__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .checkup__answer { grid-column: 1 / span 6; align-self: start; }
+    .checkup__pick { grid-column: 8 / span 5; }
+  }
+</style>

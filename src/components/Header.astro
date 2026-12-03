@@ -1,0 +1,138 @@
+---
+import Phone from "./Phone.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/logo-deltamed.png";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { branches, contacts, nav, FUTURE } from "../data/site";
+---
+<header class="site-header" data-rec="R-006">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Дельта Мед — на початок сторінки">
+      <Image src={logo} alt="DeltaMed — медичний центр" widths={[129, 200]} sizes="129px" width={129} height={40} loading="eager" fetchpriority="high" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="R-007">
+      <ul>
+        {nav.map((n) => (<li><a href={n.href} data-nav-link>{n.label}</a></li>))}
+      </ul>
+    </nav>
+
+    <div class="site-header__end">
+      <FutureLink note={FUTURE} class="site-header__cabinet">Особистий кабінет</FutureLink>
+      <a class="btn btn--call site-header__call" href="#zapys" data-call-toggle aria-controls="call-panel" data-rec="R-001,MA-R002,G-R001">
+        <Icon name="phone" />Подзвонити<span class="chev"><Icon name="chevron" size={18} /></span>
+      </a>
+      <a class="icon-btn icon-btn--call" href="#zapys" data-call-toggle aria-controls="call-panel" aria-label="Подзвонити: обрати філію" data-rec="R-001,MA-R002,G-R001">
+        <Icon name="phone" size={22} />
+      </a>
+      <a class="icon-btn icon-btn--menu" href="#footer-nav" data-menu-toggle aria-controls="mobile-menu" aria-label="Меню">
+        <span class="icon-open"><Icon name="menu" size={24} /></span>
+        <span class="icon-close"><Icon name="close" size={24} /></span>
+      </a>
+    </div>
+  </div>
+
+  <div id="call-panel" class="call-panel" hidden aria-label="Оберіть філію">
+    <p class="call-panel__title">Оберіть філію</p>
+    <ul>
+      {branches.map((b) => (
+        <li>
+          <a href={b.phoneHref} class="call-panel__row">
+            <span class="call-panel__street">{b.street}</span>
+            <span class="num call-panel__phone"><Phone value={b.phone} /></span>
+            <span class="call-panel__icon" aria-hidden="true"><Icon name="phone" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="call-panel__close" data-call-close>Закрити</button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Меню">
+      <ul class="mobile-menu__nav">
+        {nav.map((n) => (<li><a href={n.href} class="display" data-menu-link>{n.label}</a></li>))}
+      </ul>
+    </nav>
+    <ul class="mobile-menu__phones" data-rec="R-001,MA-R002,G-R001">
+      {branches.map((b) => (<li><a href={b.phoneHref}><span>{b.street}</span><span class="num"><Phone value={b.phone} /></span></a></li>))}
+    </ul>
+    <div class="btn-row">
+      <a class="btn" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+      <a class="btn" href={contacts.viber}><Icon name="viber" />Viber</a>
+    </div>
+  </div>
+  <div class="call-backdrop" data-call-close hidden></div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--s-4); height: var(--header-h); }
+  .site-header__logo { display: block; flex: none; border-radius: 2px; }
+  .site-header__logo img { width: 129px; height: 40px; }
+  .site-nav { display: none; margin-inline: auto; }
+  .site-nav ul { display: flex; gap: var(--s-3); list-style: none; }
+  .site-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; text-decoration: none; color: var(--color-text); }
+  .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--color-interactive); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+  .site-nav a:hover::after, .site-nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .site-nav a[aria-current="true"] { color: var(--color-interactive); }
+  .site-header__end { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  :global(.site-header__cabinet) { display: none !important; font-size: var(--fs-caption); }
+  .site-header__call { display: none; }
+  .chev { display: inline-grid; transition: transform var(--dur-fast) var(--ease-out); }
+  .site-header__call[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); color: var(--color-text); text-decoration: none; }
+  .icon-btn--call { background: var(--color-accent); border: var(--border-btn) solid var(--color-accent-ink); color: var(--color-accent-ink); }
+  .icon-btn--menu .icon-close { display: none; }
+  .icon-btn--menu[aria-expanded="true"] .icon-open { display: none; }
+  .icon-btn--menu[aria-expanded="true"] .icon-close { display: block; }
+  html:not(.js) .icon-btn--call { display: none; }
+
+  @media (min-width: 1024px) {
+    .site-nav { display: block; }
+    .site-header__call { display: inline-flex; }
+    .icon-btn { display: none; }
+    .site-header__bar { gap: var(--s-3); }
+    .site-header__end { margin-left: 0; }
+  }
+  @media (min-width: 1240px) {
+    :global(.site-header__cabinet) { display: inline-flex !important; }
+    .site-nav ul { gap: var(--s-4); }
+  }
+
+  /* Call chooser: dropdown under the header on desktop, bottom sheet on phones. */
+  .call-panel { position: absolute; z-index: 60; right: max(var(--space), calc((100% - var(--container)) / 2)); top: calc(100% + var(--s-1)); width: 360px; padding: var(--s-2); background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--radius); opacity: 0; transform: translateY(8px); transition: opacity var(--dur-menu) var(--ease-out), transform var(--dur-menu) var(--ease-out); }
+  .call-panel.is-open { opacity: 1; transform: none; }
+  .call-panel__title { padding: var(--s-1) var(--s-1) var(--s-1); font-size: var(--fs-caption); color: var(--color-muted); }
+  .call-panel ul { list-style: none; display: grid; gap: 2px; }
+  .call-panel__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--s-2); padding: var(--s-2); border-radius: var(--radius); text-decoration: none; color: var(--color-text); transition: background-color var(--dur-fast) var(--ease-out); }
+  .call-panel__row:hover { background: var(--color-surface); }
+  .call-panel__street { grid-column: 1; font-weight: 600; }
+  .call-panel__phone { grid-column: 1; font-size: 1.375rem; }
+  .call-panel__icon { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--color-accent); border: var(--border-btn) solid var(--color-accent-ink); color: var(--color-accent-ink); }
+  .call-panel__close { display: none; }
+  .call-backdrop { display: none; }
+
+  @media (max-width: 1023px) {
+    .call-panel { position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: var(--s-3) var(--space) calc(var(--s-3) + env(safe-area-inset-bottom)); border-radius: var(--radius) var(--radius) 0 0; border: 0; transform: translateY(100%); opacity: 1; transition: transform var(--dur-sheet) var(--ease-out); }
+    .call-panel.is-open { transform: none; }
+    .call-panel__close { display: flex; width: 100%; justify-content: center; align-items: center; min-height: var(--tap); margin-top: var(--s-2); border: var(--border-btn) solid var(--color-interactive); border-radius: var(--radius); background: transparent; color: var(--color-interactive); font-weight: 600; cursor: pointer; }
+    .call-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 55; background: var(--color-backdrop); }
+  }
+
+  /* Mobile menu: full screen under the header. */
+  .mobile-menu { position: fixed; inset: var(--header-h) 0 0 0; z-index: 45; overflow-y: auto; padding: var(--s-4) var(--space) calc(var(--s-5) + env(safe-area-inset-bottom)); background: var(--color-bg); display: grid; align-content: start; gap: var(--s-4); }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__nav { list-style: none; display: grid; }
+  .mobile-menu__nav a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--color-line); font-size: var(--fs-h3); font-weight: 500; text-decoration: none; color: var(--color-text); }
+  .mobile-menu__phones { list-style: none; display: grid; gap: var(--s-1); }
+  .mobile-menu__phones a { display: grid; padding: var(--s-2); background: var(--color-surface); border-radius: var(--radius); text-decoration: none; color: var(--color-text); }
+  .mobile-menu__phones span:first-child { font-size: var(--fs-caption); color: var(--color-muted); }
+  .mobile-menu__phones .num { font-size: 1.375rem; }
+  @media (min-width: 1024px) { .mobile-menu { display: none !important; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .call-panel, .call-panel.is-open { transition: none; transform: none; }
+  }
+</style>

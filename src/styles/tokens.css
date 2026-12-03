@@ -1,0 +1,73 @@
+/* Hallmark · shape: question-led sections, sticky question / answer · genre: modern-minimal · theme: custom · job: book · idea: "Перша консультація: кожен розділ — питання пацієнта, коротка відповідь і номер для дзвінка" · vibe: "спокійно, по-людськи, конкретно, без реклами" · paper: #FFFFFF · accent: #F2B530 (call) on brand #1E4A8C · display: Literata · body: Sofia Sans · hero: типографський H1 + дві «двері» філій з номерами + маршрутизатор питань · nav: 6 якорів + «Подзвонити» з вибором філії · footer: світлий, ліцензія, телефони, FutureLink · imagery: client photos (лікарі), logo · signature: питання пацієнта як заголовки й маршрутизатор у першому екрані · axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (imagery), solved with a typographic hero and real client portraits only, uniform 4:5 crop */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour roles */
+  --color-bg: #FFFFFF;
+  --color-text: #14233F;
+  --color-muted: #5B6577;
+  --color-surface: #EEF3F9;
+  --color-field: #1E4A8C;
+  --color-on-field: #FFFFFF;
+  --color-on-field-muted: #DCE7F5;
+  --color-interactive: #2E5FA6;
+  --color-accent: #F2B530;
+  --color-accent-hover: #E3A71F;
+  --color-on-accent: #14233F;
+  --color-accent-ink: #14233F;
+  --color-line: rgb(20 35 63 / 0.12);
+  --color-line-field: rgb(220 231 245 / 0.28);
+  --color-field-hover: #2A5797;
+  --color-backdrop: rgb(20 35 63 / 0.4);
+  --color-focus: #2E5FA6;
+  --color-focus-on-field: #F2B530;
+
+  /* Type */
+  --font-display: "Literata", "Literata Fallback", Georgia, serif;
+  --font-body: "Sofia Sans", "Sofia Sans Fallback", Arial, sans-serif;
+  --fs-caption: 0.875rem;                                   /* 14 */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);  /* 17 → 18 */
+  --fs-lead: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);     /* 20 → 22 */
+  --fs-h3: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem);         /* 24 → 28 */
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);          /* 28 → 40 */
+  --fs-h1: clamp(2rem, 1.3rem + 3.3vw, 4rem);              /* 32–34 → 64 */
+  --fs-phone: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);          /* 24 → 32 */
+  --lh-body: 1.6;
+  --lh-q: 1.15;
+  --lh-h1: 1.05;
+  --measure: 68ch;
+
+  /* Space (scale of 8) */
+  --s-1: 0.5rem;   /* 8 */
+  --s-2: 1rem;     /* 16 */
+  --s-3: 1.5rem;   /* 24 */
+  --s-4: 2rem;     /* 32 */
+  --s-5: 3rem;     /* 48 */
+  --s-6: 4.5rem;   /* 72 */
+  --s-7: 7rem;     /* 112 */
+  --section-y: clamp(4rem, 3.2rem + 3.2vw, 6rem);  /* 64 → 96 */
+  --space: clamp(1.25rem, 0.75rem + 2vw, 3rem);    /* page gutter 20 → 48 */
+  --gap: 1.5rem;                                   /* 24 */
+  --container: 1240px;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-photo: 4px;
+  --border-btn: 1.5px;
+  --tap: 48px;
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-menu: 220ms;
+  --dur-sheet: 300ms;
+  --reveal-shift: 16px;
+
+  /* Breakpoints (reference for media queries): 768 tablet · 1024 desktop · 1200 wide */
+}
+@media (max-width: 767px) {
+  :root { --header-h: 56px; --reveal-shift: 8px; --dur: 400ms; }
+}

@@ -1,0 +1,58 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import CallButton from "../CallButton.astro";
+import Messengers from "../Messengers.astro";
+import { oncology, contacts, FUTURE } from "../../data/site";
+---
+<Section id="onkolohiia" class="qa onco on-field">
+  <div class="container qa__grid">
+    <div class="qa__head">
+      <h2 class="qa__q">Де пройти хіміотерапію без госпіталізації?</h2>
+      <p class="qa__short onco__short">У денному стаціонарі хіміотерапії «Дельта Мед» у Львові. Поруч — онкохірургія, друга думка ізраїльських фахівців і консультація онколога онлайн.</p>
+    </div>
+
+    <div class="qa__body" data-reveal>
+      <ul class="onco__list">
+        {oncology.map((s) => (
+          <li class="onco__row">
+            <div>
+              <h3 class="onco__title display">{s.title}</h3>
+              <p class="onco__text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <FutureLink note={FUTURE} class="onco__all">Усі послуги онкології</FutureLink>
+
+      <p class="onco__fact">Онкологи центру стажувалися в медичних установах Ізраїлю.</p>
+
+      <div class="onco__cta">
+        <p class="onco__cta-text">Обговоріть ваш випадок з адміністратором — у месенджері або телефоном.</p>
+        <div class="btn-row">
+          <CallButton rec="R-001" />
+          <Messengers tg="Обговорити в Telegram" vb="Viber" />
+        </div>
+        <p class="onco__mail" data-rec="R-011">Виписки й висновки зручно надіслати на <a class="ulink" href={`mailto:${contacts.email}`}>{contacts.email}</a>.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.onco) { background: var(--color-field); color: var(--color-on-field); }
+  .onco__short { color: var(--color-on-field-muted); }
+  .onco__list { list-style: none; border-top: 1px solid var(--color-line-field); }
+  .onco__row { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-bottom: 1px solid var(--color-line-field); }
+  .onco__title { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; }
+  .onco__text { margin-top: var(--s-1); color: var(--color-on-field-muted); max-width: 46ch; }
+  :global(.onco__all) { justify-self: start; }
+  .onco__fact { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-size: var(--fs-lead); line-height: 1.35; padding-left: var(--s-3); border-left: 2px solid var(--color-on-field-muted); }
+  .onco__cta { display: grid; gap: var(--s-2); }
+  .onco__cta-text { color: var(--color-on-field-muted); }
+  .onco__mail { color: var(--color-on-field-muted); overflow-wrap: anywhere; }
+  @media (min-width: 1024px) {
+    :global(.onco) { padding-block: calc(var(--section-y) + var(--s-3)); }
+    .onco__short { margin-top: var(--s-2); }
+  }
+</style>

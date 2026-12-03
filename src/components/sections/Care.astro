@@ -1,0 +1,54 @@
+---
+import Section from "../Section.astro";
+import CallButton from "../CallButton.astro";
+import Messengers from "../Messengers.astro";
+import { careFor, careParts } from "../../data/site";
+---
+<Section id="opika" class="care">
+  <div class="container care__grid">
+    <div class="care__head">
+      <h2 class="care__q">Хто допоможе вдома після виписки?</h2>
+      <p class="care__short">Служба «Опіка на дім» — у межах Львова.</p>
+    </div>
+
+    <p class="care__for display" data-reveal>
+      Опіка на дім потрібна {careFor.slice(0, -1).join(", ")} та {careFor[careFor.length - 1]}.
+    </p>
+
+    <div class="care__parts" data-reveal>
+      <h3 class="care__title">Що входить в опіку</h3>
+      <ul>
+        {careParts.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+    <div class="care__act" data-reveal>
+      <p>Розкажіть адміністратору, кому і яка допомога потрібна вдома.</p>
+      <div class="btn-row">
+        <CallButton />
+        <Messengers only="viber" vb="Написати у Viber" />
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.care) { background: var(--color-surface); padding-block: var(--section-y); }
+  .care__grid { display: grid; gap: var(--s-4) var(--gap); }
+  .care__head { display: grid; gap: var(--s-2); }
+  .care__q { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-weight: 500; font-size: var(--fs-h2); line-height: var(--lh-q); letter-spacing: -0.01em; }
+  .care__short { font-size: var(--fs-lead); }
+  .care__for { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 400; line-height: 1.25; max-width: 34ch; }
+  .care__title { font-size: var(--fs-caption); font-weight: 600; color: var(--color-muted); margin-bottom: var(--s-1); }
+  .care__parts ul { list-style: none; display: grid; }
+  .care__parts li { padding-block: var(--s-2); border-bottom: 1px solid var(--color-line); font-size: var(--fs-lead); }
+  .care__parts li:first-child { border-top: 1px solid var(--color-line); }
+  .care__act { display: grid; gap: var(--s-3); align-content: start; }
+  .care__act p { max-width: 40ch; }
+  @media (min-width: 1024px) {
+    .care__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .care__head { grid-column: 1 / span 7; }
+    .care__for { grid-column: 1 / -1; }
+    .care__parts { grid-column: 1 / span 6; }
+    .care__act { grid-column: 8 / span 5; padding-top: var(--s-5); }
+  }
+</style>

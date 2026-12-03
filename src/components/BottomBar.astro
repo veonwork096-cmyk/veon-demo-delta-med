@@ -1,0 +1,29 @@
+---
+// Mobile action bar, shown after the first screen (R-006): one call action + messengers, no floating widgets.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="bottom-bar" data-rec="R-006,R-001,MA-R002,G-R001">
+  <a class="bottom-bar__call" href="#zapys" data-call-toggle aria-controls="call-panel"><Icon name="phone" />Подзвонити</a>
+  <a class="bottom-bar__msg" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+  <a class="bottom-bar__msg" href={contacts.viber}><Icon name="viber" />Viber</a>
+</div>
+
+<style>
+  .bottom-bar { display: none; }
+  @media (max-width: 767px) {
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-1); padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); min-height: var(--bar-h); background: var(--color-bg); border-top: 1px solid var(--color-line); transform: translateY(110%); transition: transform var(--dur-sheet) var(--ease-out); }
+    .bottom-bar.is-shown { transform: none; }
+    html:not(.js) .bottom-bar { transform: none; }
+    .bottom-bar a { display: flex; align-items: center; justify-content: center; gap: var(--s-1); min-height: var(--tap); border-radius: var(--radius); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+    .bottom-bar a :global(svg) { width: 20px; height: 20px; flex: none; }
+    .bottom-bar__call { background: var(--color-accent); color: var(--color-accent-ink); border: var(--border-btn) solid var(--color-accent-ink); }
+    .bottom-bar__call:active { transform: scale(.98); }
+    .bottom-bar__msg { color: var(--color-interactive); border: var(--border-btn) solid var(--color-interactive); }
+    :global(body) { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .bottom-bar { transition: none; }
+    .bottom-bar:not(.is-shown) { visibility: hidden; }
+  }
+</style>

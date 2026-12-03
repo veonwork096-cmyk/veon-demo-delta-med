@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { tg?: string; vb?: string; only?: "viber"; rec?: string; }
+const { tg = "Telegram", vb = "Viber", only, rec } = Astro.props;
+---
+{only !== "viber" && <a class="btn" href={contacts.telegram} target="_blank" rel="noopener" data-rec={rec}><Icon name="telegram" />{tg}</a>}
+<a class="btn" href={contacts.viber} data-rec={rec}><Icon name="viber" />{vb}</a>

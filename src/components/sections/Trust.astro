@@ -1,0 +1,44 @@
+---
+import Section from "../Section.astro";
+---
+<Section id="dovira" class="trust" rec="R-010">
+  <div class="container trust__grid">
+    <h2 class="trust__q">Чому «Дельта Мед» можна довірити лікування?</h2>
+
+    <p class="trust__lead display" data-reveal>
+      <span class="trust__lic">Ліцензія МОЗ України №1706</span>
+      <span class="trust__lic-date">видана 20 вересня 2018 року</span>
+    </p>
+
+    <dl class="trust__facts" data-reveal>
+      <div>
+        <dt class="display">Понад 6 років разом</dt>
+        <dd>Стільки працює разом команда центру.</dd>
+      </div>
+      <div>
+        <dt class="display">Міжнародні протоколи</dt>
+        <dd>Місія центру — швидка, точна і доступна діагностика та лікування за сучасними міжнародними протоколами; головна перевага — ізраїльська якість діагностики та лікування.</dd>
+      </div>
+      <div>
+        <dt class="display">Стажування в Ізраїлі</dt>
+        <dd>Онкологи центру стажувалися в медичних установах Ізраїлю.</dd>
+      </div>
+    </dl>
+  </div>
+</Section>
+
+<style>
+  :global(.trust) { padding-block: var(--section-y); }
+  .trust__grid { display: grid; gap: var(--s-4); }
+  .trust__q { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-weight: 500; font-size: var(--fs-h2); line-height: var(--lh-q); letter-spacing: -0.01em; max-width: 24ch; }
+  .trust__lead { display: grid; gap: var(--s-1); padding-block: var(--s-4); border-block: 2px solid var(--color-text); }
+  .trust__lic { font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
+  .trust__lic-date { font-family: var(--font-body); font-size: var(--fs-lead); color: var(--color-muted); }
+  .trust__facts { display: grid; gap: var(--s-4) var(--gap); margin: 0; }
+  .trust__facts div { display: grid; gap: var(--s-1); align-content: start; }
+  .trust__facts dt { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; }
+  .trust__facts dd { margin: 0; color: var(--color-muted); max-width: 40ch; }
+  @media (min-width: 768px) {
+    .trust__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

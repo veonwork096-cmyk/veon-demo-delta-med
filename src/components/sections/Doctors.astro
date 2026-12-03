@@ -1,0 +1,54 @@
+---
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { doctors, FUTURE } from "../../data/site";
+---
+<Section id="likari" class="qa qa--wide docs">
+  <div class="container qa__grid">
+    <div class="qa__head">
+      <h2 class="qa__q">Хто вас лікуватиме?</h2>
+      <p class="qa__short docs__count display">58 лікарів, 23&nbsp;спеціальності.</p>
+    </div>
+
+    <div class="qa__body" data-reveal>
+      <ul class="docs__list" aria-label="Лікарі центру">
+        {doctors.map((d) => (
+          <li class="doc">
+            <FutureLink note={FUTURE} class="doc__link">
+              <span class="doc__photo">
+                <Picture src={d.img} alt="" formats={["avif", "webp"]} fallbackFormat="jpg" widths={[280, 420, 560]} sizes="(min-width: 1024px) 280px, (min-width: 768px) 30vw, 66vw" width={560} height={700} loading="lazy" decoding="async" />
+              </span>
+              <span class="doc__name display">{d.name}</span>
+              <span class="doc__role">{d.role}</span>
+            </FutureLink>
+          </li>
+        ))}
+      </ul>
+      <div class="docs__all">
+        <FutureLink note={FUTURE}>Усі лікарі центру</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .docs__count { font-size: var(--fs-h3); font-weight: 500; }
+  .docs__list { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 280px); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s-2); margin-inline: calc(-1 * var(--space)); padding-inline: var(--space); scroll-padding-inline: var(--space); scrollbar-width: thin; }
+  .doc { scroll-snap-align: start; min-width: 0; }
+  .docs__list :global(.doc__link) { display: grid; gap: var(--s-1); align-content: start; color: var(--color-text); text-decoration: none; }
+  .docs__list :global(.doc__link .future-link__note) { top: var(--s-2); left: var(--s-2); }
+  .doc__photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-photo); background: var(--color-surface); margin-bottom: var(--s-1); }
+  .doc__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .doc__photo { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--dur-fast) var(--ease-out); }
+  .docs__list :global(.doc__link:hover .doc__photo) { outline-color: var(--color-interactive); }
+  .doc__name { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+  .doc__role { font-size: var(--fs-caption); color: var(--color-muted); line-height: 1.45; }
+  .docs__all { margin-top: var(--s-2); }
+  @media (min-width: 768px) {
+    .docs__list { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; row-gap: var(--s-5); }
+  }
+  @media (min-width: 1024px) {
+    .docs__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

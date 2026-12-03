@@ -1,0 +1,61 @@
+---
+// Final contact section: how to book + where to find us (zapys and kontakty merged into one block).
+import Section from "../Section.astro";
+import BranchDoor from "../BranchDoor.astro";
+import Icon from "../Icon.astro";
+import Messengers from "../Messengers.astro";
+import { branches, contacts, socials, discount } from "../../data/site";
+---
+<Section id="zapys" class="qa qa--wide booking">
+  <div class="container qa__grid">
+    <div class="qa__head">
+      <h2 class="qa__q">До якої філії записатися — на Караджича чи на Личаківській?</h2>
+      <p class="qa__short">Подзвоніть у ближчу філію або напишіть у Telegram чи Viber. Адреса, карта і графік — у картці кожної філії.</p>
+    </div>
+
+    <div class="qa__body booking__body">
+      <div class="booking__doors" data-reveal>
+        {branches.map((b) => <BranchDoor branch={b} variant="full" />)}
+      </div>
+
+      <div class="booking__more">
+        <div>
+          <p class="booking__label">Написати</p>
+          <div class="btn-row" data-rec="S-R007"><Messengers /></div>
+        </div>
+        <div data-rec="R-011,S-R008">
+          <p class="booking__label">E-mail</p>
+          <a class="booking__mail ulink" href={`mailto:${contacts.email}`}><Icon name="mail" />{contacts.email}</a>
+        </div>
+        <div>
+          <p class="booking__label">Соцмережі</p>
+          <ul class="booking__social" data-rec="S-R007">
+            {socials.map((s) => (<li><a class="ulink" href={s.href} target="_blank" rel="noopener">{s.name}</a></li>))}
+          </ul>
+        </div>
+      </div>
+
+      <p class="booking__discount">{discount}</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .booking__body { gap: var(--s-5); }
+  .qa__q { max-width: 26ch; }
+  @media (min-width: 1024px) { .qa__head .qa__q { grid-column: 1 / span 8; } .qa__head .qa__short { grid-column: 9 / span 4; } }
+  .booking__doors { display: grid; gap: var(--gap); }
+  .booking__more { display: grid; gap: var(--s-4); }
+  .booking__label { font-size: var(--fs-caption); color: var(--color-muted); margin-bottom: var(--s-1); }
+  .booking__mail { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-1); min-height: 48px; font-weight: 600; font-size: var(--fs-lead); }
+  .booking__social { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .booking__social a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .booking__discount { max-width: 68ch; padding: var(--s-3); background: var(--color-surface); border-radius: var(--radius); }
+  @media (min-width: 768px) {
+    .booking__doors { grid-template-columns: 1fr 1fr; }
+    .booking__more { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: var(--s-6); }
+  }
+  @media (max-width: 359px) {
+    .booking__mail { font-size: 1.0625rem; }
+  }
+</style>

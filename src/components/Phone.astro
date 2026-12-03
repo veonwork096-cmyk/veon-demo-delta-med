@@ -1,0 +1,7 @@
+---
+// Phone number text: the leading "+" is set in the body face at the digits' weight (Literata's "+" is thin and small).
+interface Props { value: string; }
+const { value } = Astro.props;
+const plus = value.startsWith("+");
+---
+<span class="phone-num">{plus && <span class="phone-num__plus">+</span>}{plus ? value.slice(1) : value}</span>

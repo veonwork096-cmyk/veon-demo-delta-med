@@ -1,0 +1,105 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import CallButton from "../CallButton.astro";
+import { directions, diagnostics, FUTURE } from "../../data/site";
+---
+<Section id="napriamky" class="qa qa--wide dirs" rec="R-007">
+  <div class="container qa__grid">
+    <div class="qa__head">
+      <h2 class="qa__q">До якого лікаря записатися?</h2>
+      <p class="qa__short">19 напрямків консультацій у двох філіях, а ще хірургія одного дня, діагностика та вакцинація.</p>
+    </div>
+
+    <div class="qa__body dirs__body">
+      <div class="programs" data-reveal>
+        <article class="program program--wide">
+          <h3 class="program__title display">Хірургія одного дня</h3>
+          <p class="program__text">Хірургічне лікування у форматі одного дня — у медичному центрі у Львові.</p>
+          <FutureLink note={FUTURE}>Детальніше</FutureLink>
+        </article>
+        <article class="program program--diag">
+          <h3 class="program__title display">Діагностика</h3>
+          <ul class="program__list">
+            {diagnostics.map((d) => <li>{d}</li>)}
+          </ul>
+          <FutureLink note={FUTURE}>Детальніше</FutureLink>
+        </article>
+        <article class="program program--narrow">
+          <h3 class="program__title display">Вакцинація</h3>
+          <p class="program__text">Щеплення в медичному центрі.</p>
+          <FutureLink note={FUTURE}>Детальніше</FutureLink>
+        </article>
+      </div>
+
+      <div class="index" data-reveal>
+        <div class="index__head">
+          <h3 class="index__title">Усі напрямки консультацій</h3>
+          <div class="index__search">
+            <label for="dir-filter">Знайти напрямок</label>
+            <input id="dir-filter" type="search" inputmode="search" autocomplete="off" placeholder="Наприклад, кардіологія" aria-describedby="dir-status" />
+            <p id="dir-status" class="visually-hidden" aria-live="polite"></p>
+          </div>
+        </div>
+        <ul class="index__list">
+          {directions.map((d) => (
+            <li data-dir={d}><FutureLink note={FUTURE} class="index__item">{d}</FutureLink></li>
+          ))}
+        </ul>
+        <div id="dir-empty" class="index__empty" hidden>
+          <p>Не знайшли напрямок? Зателефонуйте — адміністратор підкаже.</p>
+          <CallButton />
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .dirs__body { gap: var(--s-6); }
+  .programs { display: grid; gap: var(--gap); }
+  .program { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-3); border-top: 2px solid var(--color-text); }
+  .program__title { font-size: var(--fs-h3); font-weight: 500; line-height: 1.15; }
+  .program--wide .program__title { font-size: var(--fs-h2); }
+  .program__text { color: var(--color-muted); max-width: 40ch; }
+  .program__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .program__list li { padding: 2px var(--s-1); background: var(--color-surface); border-radius: var(--radius); font-size: var(--fs-caption); font-weight: 600; }
+  @media (min-width: 768px) {
+    .programs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .program--wide { grid-column: 1 / -1; }
+    .program--diag { grid-column: 1 / span 5; }
+    .program--narrow { grid-column: 6 / span 3; }
+  }
+  @media (min-width: 1024px) {
+    .programs { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .program--wide { grid-column: 1 / span 5; }
+    .program--diag { grid-column: 6 / span 4; }
+    .program--narrow { grid-column: 10 / span 3; }
+  }
+
+  .index__head { display: grid; gap: var(--s-3); align-items: end; padding-bottom: var(--s-3); border-bottom: 1px solid var(--color-line); }
+  .index__title { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-size: var(--fs-h3); font-weight: 500; }
+  .index__search { display: grid; gap: var(--s-1); }
+  .index__search label { font-size: var(--fs-caption); font-weight: 600; }
+  .index__search input { width: 100%; min-height: var(--tap); padding: 0 var(--s-2); border: var(--border-btn) solid var(--color-muted); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); font: inherit; transition: border-color var(--dur-fast) var(--ease-out); }
+  .index__search input::placeholder { color: var(--color-muted); }
+  .index__search input:hover { border-color: var(--color-text); }
+  .index__search input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-interactive); }
+  .index__list { list-style: none; columns: 1; column-gap: var(--gap); padding-top: var(--s-2); }
+  .index__list li { break-inside: avoid; border-bottom: 1px solid var(--color-line); }
+  .index__list li[hidden] { display: none; }
+  .index__list :global(.index__item) { display: flex; width: 100%; min-height: 48px; color: var(--color-text); text-decoration: none; font-size: var(--fs-body); }
+  .index__list :global(.index__item:hover) { color: var(--color-interactive); }
+  .index__empty { display: grid; gap: var(--s-2); justify-items: start; padding: var(--s-3) 0; font-size: var(--fs-lead); }
+  .index__empty[hidden] { display: none; }
+  /* Hint sits on the row itself so it never covers the next item. */
+  .index__list :global(.index__item .future-link__note) { left: auto; right: 0; top: 50%; transform: translateY(-50%); }
+  .index__list :global(.index__item:hover .future-link__note), .index__list :global(.index__item:focus-visible .future-link__note) { transform: translateY(-50%); }
+  @media (min-width: 768px) {
+    .index__head { grid-template-columns: 1fr minmax(260px, 360px); }
+    .index__list { columns: 2; }
+  }
+  @media (min-width: 1024px) {
+    .index__list { columns: 3; }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import Section from "./Section.astro";
+import BranchDoor from "./BranchDoor.astro";
+import Icon from "./Icon.astro";
+import { branches, hours, contacts } from "../data/site";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+const routes = [
+  { href: "#onkolohiia", q: "Де пройти хіміотерапію?" },
+  { href: "#napriamky", q: "До якого лікаря записатися?" },
+  { href: "#check-up", q: "Як часто перевіряти здоров’я?" },
+  { href: "#opika", q: "Хто допоможе вдома після виписки?" },
+  { href: "#likari", q: "Хто вас лікуватиме?" },
+];
+---
+<Section id="top" rec="R-002,G-R001,SEO-R002" class="hero">
+  <div class="container hero__grid">
+    <h1 class="hero__h1 display" data-rec="SEO-R001">{h1}</h1>
+    <p class="hero__sub">Друга думка ізраїльських фахівців, хірургія одного дня, діагностика, check-up і опіка на дім. 19&nbsp;напрямків у&nbsp;двох філіях.</p>
+
+    <div class="hero__doors">
+      {branches.map((b) => <BranchDoor branch={b} variant="hero" />)}
+    </div>
+
+    <aside class="hero__aside" aria-label="Графік і месенджери">
+      <div class="hero__hours" data-rec="R-004,S-R008,MA-R005,G-R005">
+        <h3 class="hero__aside-title">Графік роботи</h3>
+        <dl>
+          {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+        </dl>
+      </div>
+      <div class="hero__write">
+        <h3 class="hero__aside-title">Написати адміністратору</h3>
+        <div class="btn-row">
+          <a class="btn" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+          <a class="btn" href={contacts.viber}><Icon name="viber" />Viber</a>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="router" aria-labelledby="router-title" data-rec="R-009">
+      <p id="router-title" class="router__title">З яким питанням ви прийшли?</p>
+      <ul>
+        {routes.map((r) => (
+          <li><a href={r.href} class="router__link display"><span>{r.q}</span><Icon name="arrow" size={20} /></a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { padding-block: var(--s-3) var(--s-5); }
+  .hero__grid { display: grid; gap: var(--s-3) var(--gap); }
+  .hero__h1 { font-size: var(--fs-h1); font-weight: 500; line-height: var(--lh-h1); letter-spacing: -0.02em; }
+  .hero__sub { font-size: var(--fs-lead); line-height: 1.45; color: var(--color-text); max-width: 44ch; }
+  .hero__doors { display: grid; gap: var(--s-1); }
+  .hero__aside { display: grid; gap: var(--s-3); align-content: start; }
+  .hero__aside-title { font-size: var(--fs-caption); font-weight: 400; color: var(--color-muted); margin-bottom: var(--s-1); }
+  .hero__hours dl { margin: 0; display: grid; gap: 2px; }
+  .hero__hours div { display: flex; gap: var(--s-2); }
+  .hero__hours dt { min-width: 3.5em; font-weight: 600; }
+  .hero__hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .hero__write .btn { flex: 1 1 0; }
+
+  .router { border-top: 1px solid var(--color-line); padding-top: var(--s-3); margin-top: var(--s-2); }
+  .router__title { font-size: var(--fs-caption); color: var(--color-muted); margin-bottom: var(--s-1); }
+  .router ul { list-style: none; display: grid; }
+  .router__link { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 56px; padding-block: var(--s-1); border-bottom: 1px solid var(--color-line); font-size: var(--fs-lead); font-weight: 500; line-height: 1.25; color: var(--color-text); text-decoration: none; }
+  .router__link span { position: relative; }
+  .router__link span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--color-interactive); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+  .router__link:hover span::after, .router__link:focus-visible span::after { transform: scaleX(1); }
+  .router__link :global(svg) { flex: none; color: var(--color-interactive); transition: transform var(--dur-fast) var(--ease-out); }
+  .router__link:hover :global(svg) { transform: translateX(4px); }
+
+  @media (max-width: 767px) {
+    .hero__aside { order: 4; gap: var(--s-2); }
+    .hero__hours { order: 2; }
+    .hero__hours .hero__aside-title { display: none; }
+    .hero__hours dl { display: flex; flex-wrap: wrap; gap: 2px var(--s-3); font-size: var(--fs-caption); }
+    .hero__hours div { gap: var(--s-1); }
+    .hero__hours dt { min-width: 0; }
+    .hero__write .hero__aside-title { display: none; }
+    .router { order: 5; }
+  }
+
+  @media (min-width: 768px) {
+    :global(.hero) { padding-block: var(--s-5) var(--s-5); }
+    .hero__doors { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .hero__aside { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1024px) {
+    :global(.hero) { padding-block: var(--s-4) var(--s-4); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-4); }
+    .hero__h1 { grid-column: 1 / span 9; }
+    .hero__sub { grid-column: 1 / span 8; margin-top: calc(-1 * var(--s-2)); max-width: 56ch; }
+    .hero__doors { grid-column: 1 / span 8; }
+    .hero__aside { grid-column: 9 / span 4; grid-template-columns: 1fr; padding-left: var(--s-3); border-left: 1px solid var(--color-line); }
+    .router { grid-column: 1 / -1; margin-top: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    .router__title { grid-column: 1 / span 2; padding-top: var(--s-1); }
+    .router ul { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+    .router__link { min-height: 44px; border-bottom: 0; padding: 0; justify-content: flex-start; gap: var(--s-1); font-size: 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .router__link:hover :global(svg) { transform: none; }
+  }
+</style>

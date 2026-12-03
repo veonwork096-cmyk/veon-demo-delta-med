@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-deltamed.png";
+import FutureLink from "./FutureLink.astro";
+import Phone from "./Phone.astro";
+import { branches, contacts, hours, nav, socials, FUTURE } from "../data/site";
+const pages = ["Про центр", "Статті", "Особистий кабінет", "Політика конфіденційності", "Публічний договір-оферта"];
+---
+<footer id="kontakty" class="footer" aria-label="Контакти">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="footer__logo" aria-label="Дельта Мед — на початок сторінки">
+        <Image src={logo} alt="DeltaMed — медичний центр" widths={[129, 200]} sizes="129px" width={129} height={40} loading="lazy" />
+      </a>
+      <p class="footer__lic">Ліцензія МОЗ України №1706 від 20.09.2018</p>
+      <p class="footer__copy">© 2026 Медичний центр «Дельта Мед», Львів</p>
+    </div>
+
+    <nav id="footer-nav" class="footer__col footer__c2" aria-label="Розділи сторінки (футер)">
+      <p class="footer__label">На сторінці</p>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+
+    <div class="footer__col footer__c3">
+      <p class="footer__label">Розділи сайту</p>
+      <ul>{pages.map((p) => <li><FutureLink note={FUTURE}>{p}</FutureLink></li>)}</ul>
+    </div>
+
+    <div class="footer__col footer__c4" data-rec="R-001,R-011,S-R007,MA-R002,G-R001">
+      <h2 class="footer__label">Контакти</h2>
+      <ul>
+        {branches.map((b) => (<li><a class="num footer__tel" href={b.phoneHref}><Phone value={b.phone} /></a><a class="footer__street" href={b.map} target="_blank" rel="noopener">Львів, {b.postal}</a></li>))}
+        <li class="footer__hours" data-rec="R-004,S-R008,MA-R005,G-R005">{hours.map((h) => <span>{h.days} {h.time}</span>)}</li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+        <li class="footer__inline"><a href={contacts.telegram} target="_blank" rel="noopener">Telegram</a><a href={contacts.viber}>Viber</a></li>
+        <li class="footer__inline">{socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.name}</a>)}</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--s-6) var(--s-5); border-top: 1px solid var(--color-line); font-size: var(--fs-caption); }
+  .footer__grid { display: grid; gap: var(--s-5) var(--gap); }
+  .footer__brand { display: grid; gap: var(--s-2); align-content: start; }
+  .footer__logo { justify-self: start; }
+  .footer__logo img { width: 129px; height: 40px; }
+  .footer__lic { font-weight: 600; }
+  .footer__copy { color: var(--color-muted); }
+  .footer__label { font-size: var(--fs-caption); font-weight: 400; color: var(--color-muted); margin-bottom: var(--s-1); }
+  .footer__col ul { list-style: none; display: grid; }
+  .footer__col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); text-decoration: none; }
+  .footer__col a:hover { color: var(--color-interactive); text-decoration: underline; text-underline-offset: 4px; }
+  .footer__col :global(.future-link) { font-size: var(--fs-caption); }
+  .footer__tel { font-size: 1.125rem; }
+  .footer__col a.footer__street { display: flex; min-height: 32px; margin-bottom: var(--s-1); color: var(--color-muted); }
+  .footer__hours { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); padding-block: var(--s-1); color: var(--color-muted); }
+  .footer__inline { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); }
+  @media (min-width: 768px) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .footer__brand { grid-column: 1 / span 4; }
+    .footer__c2 { grid-column: 5 / span 2; }
+    .footer__c3 { grid-column: 7 / span 3; }
+    .footer__c4 { grid-column: 10 / span 3; }
+  }
+</style>
